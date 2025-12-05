@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Bhootni</title>
+    <style>
+        body {
+            background-color: lightpink;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            background-image: url('https://source.unsplash.com/featured/?bouquet,flowers'); /* Bouquets and flowers image */
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden; /* Prevent scroll for animations */
+        }
+        .container {
+            background-color: rgba(255, 255, 255, 0.8); /* Semi-transparent overlay */
+            padding: 20px;
+            padding-bottom: 80px; /* Extra space to prevent signature overlap */
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            width: 90%;
+            position: relative;
+            animation: fadeIn 1s ease-in-out; /* Fade in on load */
+        }
+        h1 {
+            font-size: 3em;
+            color: #d63384; /* Dark pink */
+            margin-bottom: 20px;
+            animation: pulse 2s infinite; /* Pulsing effect */
+        }
+        h2 {
+            font-size: 2em;
+            color: #d63384;
+        }
+        .congrats {
+            font-size: 2.5em;
+            color: #ff1493; /* Deep pink */
+            font-weight: bold;
+            animation: bounceIn 1s ease-out; /* Bounce in animation */
+            display: none; /* Hidden by default */
+        }
+        button {
+            background-color: #d63384;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1.2em;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: transform 0.3s, background-color 0.3s; /* Smooth hover */
+        }
+        button:hover {
+            background-color: #b02a6a;
+            transform: scale(1.1); /* Scale on hover */
+        }
+        button:active {
+            animation: bounce 0.5s; /* Bounce on click */
+        }
+        input {
+            padding: 10px;
+            font-size: 1.2em;
+            margin: 10px 0;
+            border: 2px solid #d63384;
+            border-radius: 5px;
+        }
+        .message {
+            font-weight: bold;
+            color: #333; /* Dark color */
+            font-size: 1.2em;
+            line-height: 1.5;
+            text-align: left;
+            margin-bottom: 20px;
+            animation: fadeInUp 3s ease-out 1s both; /* Smooth fade-in for full paragraph */
+        }
+        .signature {
+            font-family: cursive; /* Cursive font */
+            font-size: 1.5em;
+            color: #d63384;
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            animation: fadeInUp 2s ease-out 4s both; /* Delayed fade in */
+        }
+        .page {
+            display: none; /* Hide all pages by default */
+            animation: fadeOut 0.5s ease-in-out; /* Fade out when hiding */
+        }
+        .page.active {
+            display: block; /* Show only the active page */
+            animation: fadeIn 0.5s ease-in-out; /* Fade in when showing */
+        }
+        /* Floating bouquets animation */
+        .floating-flower {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: url('https://source.unsplash.com/featured/?flower') no-repeat center/cover;
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+        .floating-flower:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+        .floating-flower:nth-child(2) { top: 20%; right: 10%; animation-delay: 2s; }
+        .floating-flower:nth-child(3) { bottom: 20%; left: 20%; animation-delay: 4s; }
+        /* Confetti animation for final page */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #ff69b4;
+            animation: fall 5s linear infinite;
+        }
+        .confetti:nth-child(odd) { background: #ffd700; }
+        .confetti:nth-child(3n) { background: #87ceeb; }
+        /* Keyframe animations */
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-10px); } 60% { transform: translateY(-5px); } }
+        @keyframes bounceIn { 0% { transform: scale(0.3); opacity: 0; } 50% { transform: scale(1.05); } 70% { transform: scale(0.9); } 100% { transform: scale(1); opacity: 1; } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+        @keyframes fall { from { top: -10px; transform: rotate(0deg); } to { top: 100vh; transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+    <!-- Floating flowers for all pages -->
+    <div class="floating-flower"></div>
+    <div class="floating-flower"></div>
+    <div class="floating-flower"></div>
+
+    <!-- Page 1: Birthday Message -->
+    <div id="page1" class="page active container">
+        <h1>Happy Birthday Bhootni💞🥰</h1>
+        <button onclick="showPage('page2')">Next</button>
+    </div>
+
+    <!-- Page 2: Puzzle -->
+    <div id="page2" class="page container">
+        <h2>Find the Answer: What's your birthday date ??</h2>
+        <input type="text" id="answer" placeholder="Enter date (e.g., DD/MM/YYYY)">
+        <button onclick="checkAnswer()">Submit</button>
+        <div id="congrats" class="congrats">Congratulations 🎊</div>
+        <div id="nextButton" style="display: none;">
+            <button onclick="showPage('page3')">Next</button>
+        </div>
+    </div>
+
+    <!-- Page 3: Final Message with Confetti and Music -->
+    <div id="page3" class="page container">
+        <!-- Confetti elements -->
+        <div class="confetti" style="left: 10%; animation-delay: 0s;"></div>
+        <div class="confetti" style="left: 20%; animation-delay: 1s;"></div>
+        <div class="confetti" style="left: 30%; animation-delay: 2s;"></div>
+        <div class="confetti" style="left: 40%; animation-delay: 3s;"></div>
+        <div class="confetti" style="left: 50%; animation-delay: 4s;"></div>
+        <div class="confetti" style="left: 60%; animation-delay: 5s;"></div>
+        <div class="confetti" style="left: 70%; animation-delay: 6s;"></div>
+        <div class="confetti" style="left: 80%; animation-delay: 7s;"></div>
+        <div class="confetti" style="left: 90%; animation-delay: 8s;"></div>
+        <!-- Happy Birthday Music (Autoplay and Loop) -->
+        <audio id="birthdayMusic" autoplay loop>
+            <source src="https://archive.org/download/HappyBirthdaySong_201801/Happy%20Birthday%20Song.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+        <p class="message">
+            Wish u happiest birthday to my sister. Thanks for being the most imp and loving person of my life. Always there for u my cuteee. I love u sister🥰😘. Ur brother is always there for u. Whenever u need me just give a call. Enjoy ur day with full of happiness. Mahadev bless u always and he also with you. Once again wishing u happy birthday.
+        </p>
+        <p class="signature">Love from your big brother ❤️</p>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            // Hide all pages with fade out
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            // Show the selected page with fade in
+            setTimeout(() => {
+                document.getElementById(pageId).classList.add('active');
+                // Play music on Page 3
+                if (pageId === 'page3') {
+                    const music = document.getElementById('birthdayMusic');
+                    music.play().catch(e => console.log('Autoplay blocked, user interaction needed'));
+                }
+            }, 500); // Delay to match fade out
+        }
+
+        function checkAnswer() {
+            const answer = document.getElementById('answer').value;
+            const congrats = document.getElementById('congrats');
+            const nextButton = document.getElementById('nextButton');
+            if (answer === '12/12/2009') {
+                congrats.style.display = 'block'; // Show big congratulations
+                nextButton.style.display = 'block'; // Show next button
+            } else {
+                congrats.style.display = 'none';
+                nextButton.style.display = 'none';
+                alert('Try again!');
+            }
+        }
+    </script>
+</body>
+</html>
